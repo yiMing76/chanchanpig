@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>大馋猪测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'PingFang SC', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            background: #fdf6f0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        #app {
+            max-width: 1200px;
+            width: 100%;
+            background: #fff9f5;
+            border-radius: 36px;
+            box-shadow: 0 20px 60px rgba(180, 100, 70, 0.18);
+            padding: 24px 28px 32px;
+            position: relative;
+            transition: all 0.3s;
+            min-height: 92vh;
+        }
+
+        /* ===== 首页 ===== */
+        #home {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 78vh;
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .home-icon {
+            font-size: 120px;
+            line-height: 1.2;
+            animation: bounce 2.4s infinite ease-in-out;
+            filter: drop-shadow(0 12px 28px rgba(200, 120, 80, 0.25));
+        }
+
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-18px);
+            }
+        }
+
+        .home-title {
+            font-size: 52px;
+            font-weight: 900;
+            color: #d45a3a;
+            letter-spacing: 4px;
+            margin-top: 4px;
+            text-shadow: 0 4px 12px rgba(212, 90, 58, 0.15);
+        }
+
+        .home-title span {
+            display: inline-block;
+            transform: rotate(6deg);
+        }
+
+        .home-sub {
+            font-size: 20px;
+            color: #b07a62;
+            margin-top: 8px;
+            letter-spacing: 2px;
+            background: #fceae3;
+            padding: 6px 28px;
+            border-radius: 40px;
+            display: inline-block;
+        }
+
+        .home-desc {
+            font-size: 16px;
+            color: #8f6b58;
+            margin-top: 20px;
+            max-width: 460px;
+            line-height: 1.8;
+            background: rgba(255, 245, 235, 0.7);
+            padding: 16px 28px;
+            border-radius: 60px;
+            backdrop-filter: blur(2px);
+        }
+
+        .btn-start {
+            margin-top: 38px;
+            background: linear-gradient(145deg, #f5794b, #d45a3a);
+            color: #fff;
+            border: none;
+            padding: 18px 72px;
+            font-size: 26px;
+            font-weight: 700;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 12px 32px rgba(212, 90, 58, 0.35);
+            transition: all 0.25s;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 18px 44px rgba(212, 90, 58, 0.45);
+        }
+
+        .btn-start:active {
+            transform: scale(0.96);
+        }
+
+        .btn-start::after {
+            content: '🐷';
+            margin-left: 10px;
+            font-size: 28px;
+        }
+
+        /* ===== 选择页 ===== */
+        #select-page {
+            display: none;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .select-header {
+            text-align: center;
+            padding: 8px 0 4px;
+            position: sticky;
+            top: 0;
+            background: #fff9f5;
+            z-index: 20;
+            border-radius: 0 0 24px 24px;
+            box-shadow: 0 4px 20px rgba(255, 245, 235, 0.9);
+        }
+
+        .select-header h2 {
+            font-size: 26px;
+            font-weight: 800;
+            color: #d45a3a;
+            letter-spacing: 1px;
+        }
+
+        .select-header h2 small {
+            font-size: 16px;
+            font-weight: 400;
+            color: #b07a62;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .select-stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px 6px 4px;
+            font-size: 15px;
+            color: #8f6b58;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .select-stats .count {
+            background: #d45a3a;
+            color: #fff;
+            padding: 2px 18px;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 18px;
+            min-width: 60px;
+            text-align: center;
+        }
+
+        .select-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .select-actions button {
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            background: #f0ddd2;
+            color: #6f4f3e;
+        }
+
+        .select-actions button:hover {
+            transform: scale(1.04);
+            background: #e6ccc0;
+        }
+
+        .select-actions .btn-result {
+            background: #d45a3a;
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(212, 90, 58, 0.3);
+        }
+
+        .select-actions .btn-result:hover {
+            background: #c04d2e;
+        }
+
+        /* ===== 食物瀑布流 ===== */
+        .food-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px 14px;
+            padding: 12px 2px 20px;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
+        .food-tag {
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 500;
+            background: #f5ede8;
+            color: #5a3f32;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.15s;
+            user-select: none;
+            white-space: nowrap;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+            line-height: 1.5;
+            flex-shrink: 0;
+        }
+
+        .food-tag:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(180, 100, 70, 0.13);
+            background: #f0e2d9;
+        }
+
+        .food-tag.selected {
+            background: #d45a3a;
+            color: #fff;
+            border-color: #b84d2e;
+            box-shadow: 0 4px 14px rgba(212, 90, 58, 0.3);
+        }
+
+        .food-tag.selected:hover {
+            background: #c04d2e;
+        }
+
+        /* 隐藏款“我都不爱吃”的样式：低调，藏在末尾 */
+        .food-tag-none {
+            opacity: 0.5;
+            font-size: 0.8rem;
+            border-color: #d8d0c8;
+            color: #b0a095;
+            background: #f2eeea;
+            order: 9999;
+            /* 确保在末尾，但 flex 的 order 只在同一父级有效，我们直接放在最后 */
+        }
+
+        .food-tag-none:hover {
+            opacity: 0.8;
+            background: #e8e0d8;
+            transform: scale(0.98);
+        }
+
+        .food-tag-none.selected {
+            opacity: 0.9;
+            background: #b0a095;
+            color: #fff;
+            border-color: #9e8f83;
+            box-shadow: none;
+        }
+
+        /* ===== 结果页 ===== */
+        #result-page {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px 10px 20px;
+            min-height: 70vh;
+            text-align: center;
+        }
+
+        .result-badge {
+            font-size: 80px;
+            line-height: 1.2;
+            margin-bottom: 6px;
+        }
+
+        .result-level {
+            font-size: 40px;
+            font-weight: 900;
+            color: #d45a3a;
+            letter-spacing: 2px;
+            margin-top: 4px;
+        }
+
+        .result-sub {
+            font-size: 20px;
+            color: #b07a62;
+            margin-top: 4px;
+        }
+
+        .result-desc {
+            max-width: 540px;
+            font-size: 17px;
+            color: #5a3f32;
+            line-height: 1.9;
+            background: #fceae3;
+            padding: 18px 30px;
+            border-radius: 40px;
+            margin: 16px 0 10px;
+        }
+
+        .result-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 12px 0 20px;
+        }
+
+        .result-tags span {
+            background: #f0ddd2;
+            padding: 6px 22px;
+            border-radius: 40px;
+            font-size: 15px;
+            color: #6f4f3e;
+            font-weight: 500;
+        }
+
+        .result-emoji-row {
+            font-size: 36px;
+            letter-spacing: 6px;
+            margin: 8px 0;
+        }
+
+        .btn-restart {
+            margin-top: 24px;
+            background: #e6ccc0;
+            border: none;
+            padding: 14px 48px;
+            border-radius: 60px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #5a3f32;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-2px);
+            background: #ddc0b0;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        .btn-restart:active {
+            transform: scale(0.96);
+        }
+
+        /* ===== 隐藏款 ===== */
+        .result-hidden .result-level {
+            color: #8a7a70;
+        }
+        .result-hidden .result-badge {
+            filter: grayscale(0.3);
+        }
+
+        /* ===== 响应式 ===== */
+        @media (max-width: 680px) {
+            #app {
+                padding: 16px 14px 22px;
+                border-radius: 24px;
+            }
+            .home-title {
+                font-size: 36px;
+            }
+            .home-icon {
+                font-size: 80px;
+            }
+            .btn-start {
+                padding: 14px 44px;
+                font-size: 20px;
+            }
+            .select-header h2 {
+                font-size: 20px;
+            }
+            .food-tag {
+                font-size: 13px;
+                padding: 4px 14px;
+            }
+            .food-grid {
+                gap: 6px 10px;
+            }
+            .result-level {
+                font-size: 30px;
+            }
+            .result-desc {
+                font-size: 15px;
+                padding: 14px 20px;
+            }
+            .select-stats {
+                font-size: 13px;
+            }
+            .select-actions button {
+                font-size: 13px;
+                padding: 6px 14px;
+            }
+            .select-actions .btn-result {
+                font-size: 15px;
+                padding: 8px 24px;
+            }
+        }
+
+        @media (max-width: 440px) {
+            .home-title {
+                font-size: 28px;
+            }
+            .home-sub {
+                font-size: 16px;
+            }
+            .food-tag {
+                font-size: 12px;
+                padding: 3px 12px;
+            }
+            .food-grid {
+                gap: 5px 8px;
+            }
+            .select-header h2 {
+                font-size: 17px;
+            }
+            .result-level {
+                font-size: 24px;
+            }
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5ede8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d4b8a8;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #c0a694;
+        }
+
+        /* 底部固定操作栏 */
+        .select-footer {
+            position: sticky;
+            bottom: 0;
+            background: #fff9f5;
+            padding: 10px 0 2px;
+            border-radius: 24px 24px 0 0;
+            box-shadow: 0 -4px 20px rgba(255, 245, 235, 0.95);
+            z-index: 20;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .select-footer button {
+            border: none;
+            padding: 10px 28px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .select-footer .btn-go-result {
+            background: #d45a3a;
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(212, 90, 58, 0.3);
+        }
+        .select-footer .btn-go-result:hover {
+            background: #c04d2e;
+            transform: scale(1.02);
+        }
+
+        .select-footer .btn-go-clear {
+            background: #e6ccc0;
+            color: #5a3f32;
+        }
+        .select-footer .btn-go-clear:hover {
+            background: #ddc0b0;
+        }
+
+        .select-footer .count-badge {
+            background: #d45a3a;
+            color: #fff;
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 16px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app">
+        <!-- ========== 首页 ========== -->
+        <div id="home">
+            <div class="home-icon">🐽</div>
+            <div class="home-title">大馋猪测试</div>
+            <div class="home-sub">🍜 看看你的大馋猪等级 🍣</div>
+            <div class="home-desc">
+                从全球1100+种代表性食物中，选出你爱吃的<br>
+                诚实面对你的胃，它会告诉你答案 🐷
+            </div>
+            <button class="btn-start" id="btnStart">开始测试</button>
+        </div>
+
+        <!-- ========== 选择页 ========== -->
+        <div id="select-page">
+            <div class="select-header">
+                <h2>
+                    Dear 大馋猪
+                    <small>请选择你喜欢的食物 · 请如实回答</small>
+                </h2>
+                <div class="select-stats">
+                    <span>已选 <span class="count" id="selectedCount">0</span> 种</span>
+                    <span style="font-size:13px;color:#b07a62;">✨ 越多越馋</span>
+                </div>
+            </div>
+
+            <div class="food-grid" id="foodGrid">
+                <!-- 动态渲染 -->
+            </div>
+
+            <div class="select-footer">
+                <button class="btn-go-clear" id="btnClearAll">清空</button>
+                <button class="btn-go-result" id="btnShowResult">🐷 查看等级</button>
+                <span class="count-badge" id="footerCount">0</span>
+            </div>
+        </div>
+
+        <!-- ========== 结果页 ========== -->
+        <div id="result-page">
+            <div class="result-badge" id="resultEmoji">🐷</div>
+            <div class="result-level" id="resultLevel">绝世大馋猪</div>
+            <div class="result-sub" id="resultSub">你的胃已经超越了凡人的境界</div>
+            <div class="result-emoji-row" id="resultEmojiRow">🍖🍣🍜🍰🥩</div>
+            <div class="result-desc" id="resultDesc">你几乎吃遍了全世界，美食就是你的人生信条！</div>
+            <div class="result-tags" id="resultTags">
+                <span>🌏 环球美食家</span>
+                <span>🔥 无肉不欢</span>
+                <span>🍰 甜点杀手</span>
+            </div>
+            <button class="btn-restart" id="btnRestart">🔄 再测一次</button>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 1. 数据：中国美食 200 种（放在最前面）
+        // ============================================================
+        const CN_FOODS = [
+            // 1-20 经典肉类
+            "北京烤鸭", "麻婆豆腐", "宫保鸡丁", "回锅肉", "红烧肉",
+            "糖醋里脊", "水煮鱼", "酸菜鱼", "鱼香肉丝", "夫妻肺片",
+            "东坡肉", "狮子头", "锅包肉", "梅菜扣肉", "粉蒸肉",
+            "糖醋排骨", "红烧排骨", "红烧肘子", "酱肘子", "卤猪蹄",
+            // 21-40 面食面条
+            "兰州拉面", "重庆小面", "担担面", "炸酱面", "刀削面",
+            "热干面", "凉皮", "肉夹馍", "羊肉泡馍", "煎饼果子",
+            "上海葱油拌面", "阳春面", "陕西油泼面", "河南烩面", "安徽板面",
+            "镇江锅盖面", "杭州片儿川", "新疆拌面", "陕西裤带面", "四川宜宾燃面",
+            // 41-60 点心包子
+            "小笼包", "生煎包", "锅贴", "饺子", "馄饨",
+            "汤圆", "粽子", "月饼", "青团", "年糕",
+            "春卷", "烧卖", "虾饺", "叉烧包", "奶黄包",
+            "流沙包", "肠粉", "水晶饺", "红油抄手", "酸汤水饺",
+            // 61-80 米饭粥类
+            "蛋炒饭", "扬州炒饭", "煲仔饭", "黄焖鸡米饭", "沙县拌面",
+            "螺蛳粉", "桂林米粉", "过桥米线", "酸辣粉", "海鲜粥",
+            "砂锅粥", "潮汕砂锅粥", "生滚鱼片粥", "艇仔粥", "及第粥",
+            "八宝粥", "皮蛋瘦肉粥", "红豆沙", "绿豆汤", "莲子羹",
+            // 81-100 卤味凉菜
+            "酱牛肉", "卤鸡爪", "泡椒凤爪", "卤鸭脖", "卤鸭翅",
+            "麻辣兔头", "卤牛肉", "凉拌海带丝", "凉拌木耳", "拍黄瓜",
+            "皮蛋豆腐", "老醋花生", "炸花生米", "蒜泥白肉", "口水鸡",
+            "白切鸡", "葱油鸡", "手撕鸡", "凉拌猪耳", "麻辣牛肚",
+            // 101-120 蔬菜豆制品
+            "酸辣土豆丝", "干煸四季豆", "干锅花菜", "干锅土豆片", "鱼香茄子",
+            "地三鲜", "虎皮青椒", "清炒时蔬", "上汤娃娃菜", "蒜蓉西兰花",
+            "蚝油生菜", "白灼菜心", "西芹百合", "虎皮凤爪", "醋溜白菜",
+            "素炒三丝", "红烧茄子", "麻酱菠菜", "蒜蓉空心菜", "清炒油麦菜",
+            // 121-140 鱼虾海鲜
+            "清蒸鲈鱼", "红烧带鱼", "糖醋鲤鱼", "松鼠鳜鱼", "剁椒鱼头",
+            "麻辣小龙虾", "蒜蓉粉丝蒸虾", "姜葱炒蟹", "避风塘炒蟹", "椒盐皮皮虾",
+            "干锅虾", "沸腾鱼", "藤椒鱼", "金汤肥牛", "水煮牛肉",
+            "水煮肉片", "毛血旺", "酸汤肥牛", "啤酒鱼", "醋焖鱼",
+            // 141-160 汤类火锅炖菜
+            "老火靓汤", "排骨汤", "鸡汤", "鱼汤", "海鲜汤",
+            "酸辣汤", "胡辣汤", "豆腐鲫鱼汤", "萝卜炖牛腩", "番茄炖牛腩",
+            "孜然羊肉", "葱爆羊肉", "手抓羊肉", "羊蝎子火锅", "潮汕牛肉火锅",
+            "豆捞", "麻辣香锅", "烤鱼", "纸包鱼", "石锅鱼",
+            // 161-180 创新小吃甜点
+            "钵钵鸡", "冷锅串串", "热锅串串", "关东煮", "煎饺",
+            "蒸饺", "蛋黄酥", "鲜花饼", "绿豆饼", "红豆饼",
+            "板栗饼", "南瓜饼", "紫薯饼", "山药糕", "芋头糕",
+            "萝卜糕", "马蹄糕", "水晶糕", "凉粉", "冰粉",
+            // 181-200 地方特色其他
+            "凉虾", "龟苓膏", "烧仙草", "豆花", "甜豆花",
+            "咸豆花", "油茶", "面茶", "炒肝", "卤煮火烧",
+            "爆肚", "涮羊肉", "新疆大盘鸡", "西藏糌粑", "内蒙手扒肉",
+            "东北乱炖", "哈尔滨红肠", "吉林人参鸡", "福建佛跳墙", "海南文昌鸡"
+        ];
+
+        // ============================================================
+        // 原始数据（来自附件，过滤掉纯英文名称）
+        // ============================================================
+        const ORIGINAL_FOODS_RAW = [
+            { name: "寿司", category: "海鲜" },
+            { name: "刺身", category: "海鲜" },
+            { name: "天妇罗", category: "油炸" },
+            { name: "日式拉面", category: "主食" },
+            { name: "乌冬面", category: "主食" },
+            { name: "荞麦面", category: "主食" },
+            { name: "日式咖喱饭", category: "主食" },
+            { name: "猪排饭", category: "主食" },
+            { name: "牛丼", category: "主食" },
+            { name: "章鱼烧", category: "小吃" },
+            { name: "大阪烧", category: "小吃" },
+            { name: "可乐饼", category: "小吃" },
+            { name: "鸡天妇罗", category: "油炸" },
+            { name: "炸虾", category: "油炸" },
+            { name: "鳗鱼饭", category: "主食" },
+            { name: "亲子丼", category: "主食" },
+            { name: "牛肉丼", category: "主食" },
+            { name: "寿喜烧", category: "火锅" },
+            { name: "涮涮锅", category: "火锅" },
+            { name: "味噌汤", category: "汤品" },
+            { name: "茶碗蒸", category: "蛋类" },
+            { name: "玉子烧", category: "蛋类" },
+            { name: "纳豆", category: "豆制品" },
+            { name: "冷豆腐", category: "豆制品" },
+            { name: "抹茶", category: "饮品" },
+            { name: "清酒", category: "饮品" },
+            { name: "酱油拉面", category: "主食" },
+            { name: "味噌拉面", category: "主食" },
+            { name: "盐拉面", category: "主食" },
+            { name: "豚骨拉面", category: "主食" },
+            { name: "饭团", category: "点心" },
+            { name: "寿司卷", category: "海鲜" },
+            { name: "握寿司", category: "海鲜" },
+            { name: "军舰卷", category: "海鲜" },
+            { name: "加州卷", category: "海鲜" },
+            { name: "龙卷", category: "海鲜" },
+            { name: "和牛", category: "肉类料理" },
+            { name: "神户牛", category: "肉类料理" },
+            { name: "怀石料理", category: "料理" },
+            { name: "鸡肉串烧", category: "肉类料理" },
+            { name: "烤鳗鱼", category: "海鲜" },
+            { name: "明太子", category: "海鲜" },
+            { name: "海藻沙拉", category: "沙拉" },
+            { name: "毛豆", category: "小吃" },
+            { name: "出汁卷", category: "蛋类" },
+            { name: "天妇罗荞麦", category: "主食" },
+            { name: "烤鲑鱼", category: "海鲜" },
+            { name: "日式炸鸡", category: "油炸" },
+            { name: "日式咖喱角", category: "小吃" },
+            { name: "抹茶蛋糕", category: "甜点" },
+            { name: "石锅拌饭", category: "主食" },
+            { name: "韩式炸鸡", category: "油炸" },
+            { name: "五花肉烤肉", category: "肉类料理" },
+            { name: "韩式牛肉汤", category: "汤品" },
+            { name: "大酱汤", category: "汤品" },
+            { name: "泡菜", category: "腌菜" },
+            { name: "辣白菜", category: "腌菜" },
+            { name: "紫菜包饭", category: "点心" },
+            { name: "冷面", category: "主食" },
+            { name: "韩式炸酱面", category: "主食" },
+            { name: "炒码面", category: "主食" },
+            { name: "韩式年糕", category: "小吃" },
+            { name: "鱼饼", category: "小吃" },
+            { name: "辣炒年糕", category: "小吃" },
+            { name: "部队锅", category: "火锅" },
+            { name: "韩式豆腐汤", category: "汤品" },
+            { name: "海带汤", category: "汤品" },
+            { name: "参鸡汤", category: "汤品" },
+            { name: "雪浓汤", category: "汤品" },
+            { name: "韩定食", category: "料理" },
+            { name: "烤牛肉", category: "肉类料理" },
+            { name: "牛肠锅", category: "火锅" },
+            { name: "海鲜饼", category: "小吃" },
+            { name: "葱饼", category: "小吃" },
+            { name: "泡菜饼", category: "小吃" },
+            { name: "鸡蛋羹", category: "蛋类" },
+            { name: "凉拌菠菜", category: "凉菜" },
+            { name: "凉拌豆芽", category: "凉菜" },
+            { name: "花生酱拌面", category: "主食" },
+            { name: "打糕", category: "甜点" },
+            { name: "药果", category: "甜点" },
+            { name: "芝麻糖", category: "甜点" },
+            { name: "米酒", category: "饮品" },
+            { name: "烧酒", category: "饮品" },
+            { name: "大麦茶", category: "饮品" },
+            { name: "蜂蜜米酒", category: "饮品" },
+            { name: "韩式辣酱蟹", category: "海鲜" },
+            { name: "韩式烤五花肉", category: "肉类料理" },
+            { name: "韩式拌饭", category: "主食" },
+            { name: "韩式冷面", category: "主食" },
+            { name: "韩式土豆汤", category: "汤品" },
+            { name: "韩式海鲜饼", category: "小吃" },
+            { name: "韩式鱼糕串", category: "小吃" },
+            { name: "韩式炒码面", category: "主食" },
+            { name: "韩式荞麦面", category: "主食" },
+            { name: "冬阴功汤", category: "汤品" },
+            { name: "泰式炒河粉", category: "主食" },
+            { name: "绿咖喱", category: "肉类料理" },
+            { name: "红咖喱", category: "肉类料理" },
+            { name: "黄咖喱", category: "肉类料理" },
+            { name: "青木瓜沙拉", category: "沙拉" },
+            { name: "泰式炒饭", category: "主食" },
+            { name: "芒果糯米饭", category: "甜点" },
+            { name: "泰式奶茶", category: "饮品" },
+            { name: "椰奶鸡汤", category: "汤品" },
+            { name: "泰式炒米粉", category: "主食" },
+            { name: "泰式海鲜粥", category: "粥品" },
+            { name: "泰式打抛猪肉", category: "肉类料理" },
+            { name: "泰式罗勒炒鸡", category: "肉类料理" },
+            { name: "泰式酸辣虾", category: "海鲜" },
+            { name: "泰式鱼露炒空心菜", category: "蔬菜料理" },
+            { name: "泰式芒果沙拉", category: "沙拉" },
+            { name: "泰式花生酱面", category: "主食" },
+            { name: "泰式椰奶甜品", category: "甜点" },
+            { name: "泰式香蕉煎饼", category: "甜点" },
+            { name: "泰式椰奶布丁", category: "甜点" },
+            { name: "泰式柠檬茶", category: "饮品" },
+            { name: "泰式咖啡", category: "饮品" },
+            { name: "泰式椰奶粥", category: "粥品" },
+            { name: "泰式酸辣鱼", category: "海鲜" },
+            { name: "泰式青咖喱鸡", category: "肉类料理" },
+            { name: "泰式红咖喱虾", category: "海鲜" },
+            { name: "泰式黄咖喱牛肉", category: "肉类料理" },
+            { name: "泰式青木瓜沙拉", category: "沙拉" },
+            { name: "泰式芒果糯米饭", category: "甜点" },
+            { name: "泰式椰浆冰淇淋", category: "甜点" },
+            { name: "泰式海鲜冬阴功", category: "汤品" },
+            { name: "泰式绿咖喱虾", category: "海鲜" },
+            { name: "泰式黄咖喱鸡", category: "肉类料理" },
+            { name: "泰式椰奶虾", category: "海鲜" },
+            { name: "越南河粉", category: "主食" },
+            { name: "越南春卷", category: "点心" },
+            { name: "越南法棍", category: "小吃" },
+            { name: "越南咖啡", category: "饮品" },
+            { name: "越南炸鸡", category: "油炸" },
+            { name: "越南烤肉粉", category: "主食" },
+            { name: "越南牛肉粉", category: "主食" },
+            { name: "越南鸡肉粉", category: "主食" },
+            { name: "越南海鲜粉", category: "主食" },
+            { name: "越南素粉", category: "主食" },
+            { name: "越南豆腐汤", category: "汤品" },
+            { name: "越南芒果沙拉", category: "沙拉" },
+            { name: "越南鱼露鸡", category: "肉类料理" },
+            { name: "越南烤肉", category: "肉类料理" },
+            { name: "越南猪肉粉", category: "主食" },
+            { name: "越南鸡肉沙拉", category: "沙拉" },
+            { name: "越南虾饼", category: "小吃" },
+            { name: "越南椰子冻", category: "甜点" },
+            { name: "越南红豆冰", category: "饮品" },
+            { name: "越南绿豆冰", category: "饮品" },
+            { name: "越南米纸卷", category: "点心" },
+            { name: "越南酸辣汤", category: "汤品" },
+            { name: "越南水果冰沙", category: "饮品" },
+            { name: "越南甘蔗虾", category: "海鲜" },
+            { name: "越南椰浆饭", category: "主食" },
+            { name: "越南牛肉河粉", category: "主食" },
+            { name: "越南鸡肉河粉", category: "主食" },
+            { name: "越南海鲜粥", category: "粥品" },
+            { name: "越南水果卷", category: "甜点" },
+            { name: "越南冰咖啡", category: "饮品" },
+            { name: "印度咖喱鸡", category: "肉类料理" },
+            { name: "印度咖喱牛肉", category: "肉类料理" },
+            { name: "印度咖喱虾", category: "海鲜" },
+            { name: "坦都里鸡", category: "肉类料理" },
+            { name: "印度烤饼", category: "主食" },
+            // 以下英文名称将被过滤掉
+            // "naan", "roti", "chapati", "biryani", "pulao", "dosa", "idli", 
+            // "vada", "samosa", "pakora", "paneer", "palak paneer", "dal makhani", 
+            // "chana masala", "aloo gobi", "bhindi masala", "rajma", "kadai paneer", 
+            // "korma", "vindaloo", "rogan josh", "butter chicken", "garlic naan", 
+            // "cheese naan", "puri", "bhature", "lassi", "masala chai", "gulab jamun", 
+            // "jalebi", "rasgulla", "barfi", "kulfi", "tandoori salmon", "fish curry", 
+            // "biryani chicken", "chicken tikka", "goat curry", "mutton biryani", 
+            // "dal tadka", "aloo matar", "baingan bharta", "kachori", "rabri"
+            { name: "土耳其烤肉", category: "肉类料理" },
+            { name: "土耳其烤肉卷", category: "小吃" },
+            { name: "土耳其咖啡", category: "饮品" },
+            { name: "巴基斯坦咖喱", category: "肉类料理" },
+            { name: "巴基斯坦烤肉", category: "肉类料理" },
+            { name: "巴基斯坦抓饭", category: "主食" },
+            { name: "巴基斯坦奶茶", category: "饮品" },
+            { name: "孟加拉鱼咖喱", category: "海鲜" },
+            { name: "尼泊尔咖喱鸡", category: "肉类料理" },
+            { name: "尼泊尔烤肉", category: "肉类料理" },
+            { name: "尼泊尔饺子", category: "点心" },
+            { name: "尼泊尔奶茶", category: "饮品" },
+            { name: "斯里兰卡咖喱", category: "肉类料理" },
+            { name: "斯里兰卡茶", category: "饮品" },
+            { name: "柬埔寨阿莫克", category: "海鲜" },
+            { name: "老挝米粉", category: "主食" },
+            { name: "缅甸奶茶", category: "饮品" },
+            { name: "缅甸炒面", category: "主食" },
+            { name: "文莱椰浆饭", category: "主食" },
+            { name: "蒙古烤肉", category: "肉类料理" },
+            { name: "蒙古奶茶", category: "饮品" },
+            { name: "蒙古烤全羊", category: "肉类料理" },
+            { name: "印尼炒饭", category: "主食" },
+            { name: "印尼沙爹", category: "肉类料理" },
+            { name: "印尼巴东饭", category: "主食" },
+            { name: "印尼椰浆饭", category: "主食" },
+            { name: "菲律宾烤猪", category: "肉类料理" },
+            { name: "菲律宾醋肉", category: "肉类料理" },
+            { name: "马来西亚椰浆饭", category: "主食" },
+            { name: "新加坡海南鸡饭", category: "主食" },
+            { name: "新加坡辣椒螃蟹", category: "海鲜" },
+            { name: "新加坡肉骨茶", category: "汤品" },
+            { name: "哈萨克斯坦烤肉", category: "肉类料理" },
+            { name: "乌兹别克抓饭", category: "主食" },
+            { name: "阿富汗奶茶", category: "饮品" },
+            { name: "伊朗烤肉", category: "肉类料理" },
+            { name: "伊朗炖菜", category: "肉类料理" },
+            { name: "亚美尼亚烤肉", category: "肉类料理" },
+            { name: "格鲁吉亚烤肉", category: "肉类料理" },
+            { name: "阿塞拜疆抓饭", category: "主食" },
+            { name: "也门炸鸡", category: "油炸" },
+            { name: "伊拉克烤肉", category: "肉类料理" },
+            { name: "约旦烤肉", category: "肉类料理" },
+            { name: "黎巴嫩烤肉", category: "肉类料理" },
+            { name: "以色列鹰嘴豆泥", category: "小吃" },
+            { name: "意大利面", category: "主食" },
+            { name: "番茄意面", category: "主食" },
+            { name: "肉酱意面", category: "主食" },
+            { name: "奶油意面", category: "主食" },
+            { name: "海鲜意面", category: "主食" },
+            { name: "青酱意面", category: "主食" },
+            { name: "千层面", category: "主食" },
+            { name: "馄饨意面", category: "主食" },
+            { name: "意大利烩饭", category: "主食" },
+            { name: "披萨", category: "主食" },
+            { name: "玛格丽特披萨", category: "主食" },
+            { name: "意式肉丸", category: "肉类料理" },
+            { name: "意式烤鸡", category: "肉类料理" },
+            { name: "意式牛排", category: "肉类料理" },
+            { name: "意式炖牛肉", category: "肉类料理" },
+            { name: "意式海鲜饭", category: "主食" },
+            { name: "意式鱼汤", category: "汤品" },
+            { name: "意式蔬菜汤", category: "汤品" },
+            { name: "意式沙拉", category: "沙拉" },
+            { name: "意式烤面包", category: "小吃" },
+            { name: "意式冰淇淋", category: "甜点" },
+            { name: "提拉米苏", category: "甜点" },
+            { name: "意式奶冻", category: "甜点" },
+            { name: "意式松饼", category: "甜点" },
+            { name: "意式焦糖布丁", category: "甜点" },
+            { name: "意式咖啡", category: "饮品" },
+            { name: "意式浓缩咖啡", category: "饮品" },
+            { name: "意式气泡水", category: "饮品" },
+            { name: "意式红酒", category: "饮品" },
+            { name: "意式白葡萄酒", category: "饮品" },
+            { name: "意式面包", category: "主食" },
+            { name: "意式佛卡夏", category: "主食" },
+            { name: "意式炸面包", category: "小吃" },
+            { name: "意式奶油蘑菇汤", category: "汤品" },
+            { name: "意式番茄汤", category: "汤品" },
+            { name: "法式蜗牛", category: "小吃" },
+            { name: "法式洋葱汤", category: "汤品" },
+            { name: "法式焗蜗牛", category: "小吃" },
+            { name: "法式鹅肝", category: "肉类料理" },
+            { name: "法式牛排", category: "肉类料理" },
+            { name: "法式炖鸡", category: "肉类料理" },
+            { name: "法式牛肉布尔吉尼翁", category: "肉类料理" },
+            { name: "法式海鲜汤", category: "汤品" },
+            { name: "法式鱼汤", category: "汤品" },
+            { name: "法式土豆泥", category: "主食" },
+            { name: "法式可丽饼", category: "甜点" },
+            { name: "法式薄饼", category: "甜点" },
+            { name: "法式马卡龙", category: "甜点" },
+            { name: "法式泡芙", category: "甜点" },
+            { name: "法式千层酥", category: "甜点" },
+            { name: "法式布丁", category: "甜点" },
+            { name: "法式焦糖布丁", category: "甜点" },
+            { name: "法式水果塔", category: "甜点" },
+            { name: "法式苹果派", category: "甜点" },
+            { name: "法式牛角包", category: "点心" },
+            { name: "法式面包", category: "主食" },
+            { name: "法棍", category: "主食" },
+            { name: "法式三明治", category: "小吃" },
+            { name: "法式红酒炖牛肉", category: "肉类料理" },
+            { name: "法式奶油蘑菇汤", category: "汤品" },
+            { name: "法式蒜蓉面包", category: "小吃" },
+            { name: "法式沙拉", category: "沙拉" },
+            { name: "法式鸭胸", category: "肉类料理" },
+            { name: "法式烤鸡", category: "肉类料理" },
+            { name: "法式海鲜饭", category: "主食" },
+            { name: "法式奶酪", category: "小吃" },
+            { name: "法式葡萄酒", category: "饮品" },
+            { name: "法国香槟", category: "饮品" },
+            { name: "法式苹果塔", category: "甜点" },
+            { name: "法式奶油泡芙", category: "甜点" },
+            { name: "西班牙海鲜饭", category: "主食" },
+            { name: "西班牙土豆饼", category: "小吃" },
+            { name: "西班牙蒜蓉虾", category: "海鲜" },
+            { name: "西班牙火腿", category: "肉类料理" },
+            { name: "西班牙肉丸", category: "肉类料理" },
+            { name: "西班牙番茄面包", category: "小吃" },
+            { name: "西班牙冷汤", category: "汤品" },
+            { name: "西班牙海鲜汤", category: "汤品" },
+            { name: "西班牙炖牛肉", category: "肉类料理" },
+            { name: "西班牙烤猪排", category: "肉类料理" },
+            { name: "西班牙烤羊排", category: "肉类料理" },
+            { name: "西班牙海鲜", category: "海鲜" },
+            { name: "西班牙鱿鱼须", category: "海鲜" },
+            { name: "西班牙辣味薯条", category: "小吃" },
+            { name: "西班牙章鱼", category: "海鲜" },
+            { name: "西班牙米饭", category: "主食" },
+            { name: "西班牙炖饭", category: "主食" },
+            { name: "西班牙奶油汤", category: "汤品" },
+            { name: "西班牙蔬菜汤", category: "汤品" },
+            { name: "西班牙甜瓜", category: "甜点" },
+            { name: "西班牙焦糖布丁", category: "甜点" },
+            { name: "西班牙吉事果", category: "甜点" },
+            { name: "西班牙杏仁糕", category: "甜点" },
+            { name: "西班牙巧克力", category: "甜点" },
+            { name: "西班牙红酒", category: "饮品" },
+            { name: "西班牙白葡萄酒", category: "饮品" },
+            { name: "西班牙桑格利亚汽酒", category: "饮品" },
+            { name: "西班牙苹果酒", category: "饮品" },
+            { name: "西班牙凉菜", category: "凉菜" },
+            { name: "西班牙海鲜拼盘", category: "海鲜" },
+            { name: "德国猪肘", category: "肉类料理" },
+            { name: "德国香肠", category: "肉类料理" },
+            { name: "德国烤肠", category: "肉类料理" },
+            { name: "德国面包", category: "主食" },
+            { name: "德国土豆沙拉", category: "沙拉" },
+            { name: "德国土豆丸子", category: "主食" },
+            { name: "德国酸菜", category: "腌菜" },
+            { name: "德国炖肉", category: "肉类料理" },
+            { name: "德国牛肉汤", category: "汤品" },
+            { name: "德国海鲜汤", category: "汤品" },
+            { name: "德国煎饺", category: "点心" },
+            { name: "德国苹果卷", category: "甜点" },
+            { name: "德国黑森林蛋糕", category: "甜点" },
+            { name: "德国杏仁饼", category: "甜点" },
+            { name: "德国姜饼", category: "甜点" },
+            { name: "德国蜂蜜蛋糕", category: "甜点" },
+            { name: "德国啤酒", category: "饮品" },
+            { name: "德国小麦啤酒", category: "饮品" },
+            { name: "德国苹果酒", category: "饮品" },
+            { name: "德国葡萄酒", category: "饮品" },
+            { name: "德国烤鸡", category: "肉类料理" },
+            { name: "德国烤猪手", category: "肉类料理" },
+            { name: "德国牛肉丸", category: "肉类料理" },
+            { name: "德国洋葱汤", category: "汤品" },
+            { name: "德国蘑菇汤", category: "汤品" },
+            { name: "德国土豆泥", category: "主食" },
+            { name: "德国煎饼", category: "甜点" },
+            { name: "德国水果卷", category: "甜点" },
+            { name: "德国巧克力", category: "甜点" },
+            { name: "德国曲奇", category: "甜点" },
+            { name: "英式早餐", category: "早餐" },
+            { name: "炸鱼薯条", category: "小吃" },
+            { name: "英式烤肉", category: "肉类料理" },
+            { name: "英式Sunday Roast", category: "肉类料理" },
+            { name: "英式土豆泥", category: "主食" },
+            { name: "英式肉派", category: "肉类料理" },
+            { name: "英式牧羊人派", category: "肉类料理" },
+            { name: "英式牛肉派", category: "肉类料理" },
+            { name: "英式鱼饼", category: "海鲜" },
+            { name: "英式香肠土豆泥", category: "主食" },
+            { name: "英式司康饼", category: "点心" },
+            { name: "英式松饼", category: "点心" },
+            { name: "英式布丁", category: "甜点" },
+            { name: "英式苹果派", category: "甜点" },
+            { name: "英式约克郡布丁", category: "甜点" },
+            { name: "英式肉冻", category: "肉类料理" },
+            { name: "英式焗饭", category: "主食" },
+            { name: "英式蔬菜汤", category: "汤品" },
+            { name: "英式番茄汤", category: "汤品" },
+            { name: "英式红茶", category: "饮品" },
+            { name: "英式早餐茶", category: "饮品" },
+            { name: "英式苹果酒", category: "饮品" },
+            { name: "英式啤酒", category: "饮品" },
+            { name: "英式肉馅饼", category: "小吃" },
+            { name: "英式炸薯条", category: "小吃" },
+            { name: "希腊沙拉", category: "沙拉" },
+            { name: "希腊烤肉", category: "肉类料理" },
+            { name: "希腊卷饼", category: "小吃" },
+            { name: "希腊烤羊排", category: "肉类料理" },
+            { name: "希腊海鲜", category: "海鲜" },
+            { name: "希腊炖肉", category: "肉类料理" },
+            { name: "希腊蔬菜汤", category: "汤品" },
+            { name: "希腊鹰嘴豆泥", category: "小吃" },
+            { name: "希腊烤茄子", category: "蔬菜料理" },
+            { name: "希腊菠菜派", category: "点心" },
+            { name: "希腊蜂蜜蛋糕", category: "甜点" },
+            { name: "希腊果仁蜜饼", category: "甜点" },
+            { name: "希腊酸奶", category: "甜点" },
+            { name: "希腊橄榄", category: "小吃" },
+            { name: "希腊奶酪", category: "小吃" },
+            { name: "希腊葡萄酒", category: "饮品" },
+            { name: "希腊啤酒", category: "饮品" },
+            { name: "希腊咖啡", category: "饮品" },
+            { name: "希腊烤肉串", category: "肉类料理" },
+            { name: "希腊海鲜饭", category: "主食" },
+            { name: "荷兰薯条", category: "小吃" },
+            { name: "荷兰豆菜", category: "蔬菜料理" },
+            { name: "荷兰奶酪", category: "小吃" },
+            { name: "荷兰鲱鱼", category: "海鲜" },
+            { name: "荷兰煎饼", category: "甜点" },
+            { name: "荷兰花生糖", category: "甜点" },
+            { name: "比利时华夫饼", category: "甜点" },
+            { name: "比利时巧克力", category: "甜点" },
+            { name: "比利时啤酒", category: "饮品" },
+            { name: "比利时薯条", category: "小吃" },
+            { name: "比利时炖肉", category: "肉类料理" },
+            { name: "瑞士奶酪火锅", category: "火锅" },
+            { name: "瑞士巧克力", category: "甜点" },
+            { name: "瑞士土豆饼", category: "主食" },
+            { name: "瑞士牛肉汤", category: "汤品" },
+            { name: "瑞典肉丸", category: "肉类料理" },
+            { name: "瑞典三文鱼", category: "海鲜" },
+            { name: "瑞典面包", category: "主食" },
+            { name: "瑞典曲奇", category: "甜点" },
+            { name: "挪威三文鱼", category: "海鲜" },
+            { name: "挪威烤鱼", category: "海鲜" },
+            { name: "丹麦面包", category: "主食" },
+            { name: "丹麦糕点", category: "甜点" },
+            { name: "丹麦啤酒", category: "饮品" },
+            { name: "奥地利炸猪排", category: "肉类料理" },
+            { name: "奥地利苹果卷", category: "甜点" },
+            { name: "奥地利巧克力", category: "甜点" },
+            { name: "捷克烤肉", category: "肉类料理" },
+            { name: "波兰饺子", category: "点心" },
+            { name: "匈牙利炖牛肉", category: "肉类料理" },
+            { name: "汉堡包", category: "主食" },
+            { name: "热狗", category: "小吃" },
+            { name: "炸鸡", category: "油炸" },
+            { name: "牛排", category: "肉类料理" },
+            { name: "烤肉", category: "肉类料理" },
+            { name: "苹果派", category: "甜点" },
+            { name: "薯条", category: "小吃" },
+            { name: "玉米面包", category: "主食" },
+            { name: "土豆泥", category: "主食" },
+            { name: "蔓越莓酱", category: "调味品" },
+            { name: "蛤蜊浓汤", category: "汤品" },
+            { name: "新英格兰蛤蜊汤", category: "汤品" },
+            { name: "凯撒沙拉", category: "沙拉" },
+            { name: "蓝纹奶酪沙拉", category: "沙拉" },
+            { name: "烧烤肋排", category: "肉类料理" },
+            { name: "手撕猪肉", category: "肉类料理" },
+            { name: "玉米粥", category: "主食" },
+            { name: "玉米饼", category: "主食" },
+            { name: "黑豆玉米饼", category: "主食" },
+            { name: "奇多", category: "零食" },
+            { name: "花生酱香蕉三明治", category: "小吃" },
+            { name: "百吉饼", category: "点心" },
+            { name: "贝果", category: "点心" },
+            { name: "枫糖浆煎饼", category: "早餐" },
+            { name: "华夫饼", category: "早餐" },
+            { name: "巧克力曲奇", category: "甜点" },
+            { name: "芝士蛋糕", category: "甜点" },
+            { name: "苹果酥", category: "甜点" },
+            { name: "冰咖啡", category: "饮品" },
+            { name: "柠檬水", category: "饮品" },
+            { name: "枫糖糖浆", category: "饮品" },
+            { name: "枫糖培根", category: "早餐" },
+            { name: "枫糖冰淇淋", category: "甜点" },
+            { name: "肉汁奶酪", category: "小吃" },
+            { name: "烟熏肉", category: "肉类料理" },
+            { name: "蒙特利尔熏肉", category: "肉类料理" },
+            { name: "面包布丁", category: "甜点" },
+            { name: "坚果糖", category: "甜点" },
+            { name: "法式吐司", category: "早餐" },
+            { name: "咸牛肉", category: "肉类料理" },
+            { name: "土豆饼", category: "主食" },
+            { name: "蘑菇酱", category: "调味品" },
+            { name: "龙虾卷", category: "海鲜" },
+            { name: "太平洋三文鱼", category: "海鲜" },
+            { name: "熏三文鱼", category: "海鲜" },
+            { name: "南瓜派", category: "甜点" },
+            { name: "蓝莓松饼", category: "甜点" },
+            { name: "苹果酒", category: "饮品" },
+            { name: "加拿大咖啡", category: "饮品" },
+            { name: "魁北克肉馅饼", category: "小吃" },
+            { name: "墨西哥卷饼", category: "主食" },
+            { name: "塔可", category: "小吃" },
+            { name: "玉米片", category: "小吃" },
+            { name: "鳄梨酱", category: "小吃" },
+            { name: "墨西哥烤肉", category: "肉类料理" },
+            { name: "墨西哥辣酱", category: "调味品" },
+            { name: "墨西哥玉米饼", category: "主食" },
+            { name: "墨西哥豆泥", category: "主食" },
+            { name: "墨西哥辣椒", category: "蔬菜料理" },
+            { name: "墨西哥番茄酱", category: "调味品" },
+            { name: "墨西哥鸡肉卷", category: "主食" },
+            { name: "墨西哥牛肉卷", category: "主食" },
+            { name: "墨西哥海鲜卷", category: "主食" },
+            { name: "墨西哥粽子", category: "点心" },
+            { name: "墨西哥甜甜圈", category: "甜点" },
+            { name: "墨西哥巧克力", category: "甜点" },
+            { name: "墨西哥焦糖布丁", category: "甜点" },
+            { name: "墨西哥芒果糯米饭", category: "甜点" },
+            { name: "墨西哥玉米粥", category: "粥品" },
+            { name: "墨西哥辣椒汤", category: "汤品" },
+            { name: "墨西哥番茄汤", category: "汤品" },
+            { name: "墨西哥鳄梨汤", category: "汤品" },
+            { name: "墨西哥海鲜汤", category: "汤品" },
+            { name: "墨西哥鸡尾酒", category: "饮品" },
+            { name: "墨西哥咖啡", category: "饮品" },
+            { name: "墨西哥龙舌兰酒", category: "饮品" },
+            { name: "墨西哥啤酒", category: "饮品" },
+            { name: "墨西哥炸香蕉", category: "甜点" },
+            { name: "墨西哥豆馅饼", category: "点心" },
+            { name: "巴西烤肉", category: "肉类料理" },
+            { name: "巴西豆饭", category: "主食" },
+            { name: "巴西木薯", category: "主食" },
+            { name: "巴西炸香蕉", category: "甜点" },
+            { name: "巴西豌豆饭", category: "主食" },
+            { name: "巴西玉米粥", category: "主食" },
+            { name: "巴西烤肉串", category: "肉类料理" },
+            { name: "巴西海鲜饭", category: "主食" },
+            { name: "巴西鸡汤", category: "汤品" },
+            { name: "巴西蔬菜汤", category: "汤品" },
+            { name: "巴西果仁糖", category: "甜点" },
+            { name: "巴西椰子糖", category: "甜点" },
+            { name: "巴西咖啡", category: "饮品" },
+            { name: "巴西鸡尾酒", category: "饮品" },
+            { name: "巴西甘蔗酒", category: "饮品" },
+            { name: "巴西炸豆饼", category: "小吃" },
+            { name: "巴西芝士面包", category: "小吃" },
+            { name: "巴西烤肉卷", category: "主食" },
+            { name: "巴西辣味炖菜", category: "肉类料理" },
+            { name: "巴西椰奶鸡", category: "肉类料理" },
+            { name: "巴西海鲜汤", category: "汤品" },
+            { name: "巴西芒果沙拉", category: "沙拉" },
+            { name: "巴西木瓜沙拉", category: "沙拉" },
+            { name: "巴西烤猪排", category: "肉类料理" },
+            { name: "巴西烤鸡", category: "肉类料理" },
+            { name: "巴西烤牛肉", category: "肉类料理" },
+            { name: "巴西烤虾", category: "海鲜" },
+            { name: "巴西烤鱼", category: "海鲜" },
+            { name: "巴西椰奶布丁", category: "甜点" },
+            { name: "巴西焦糖布丁", category: "甜点" },
+            { name: "阿根廷牛排", category: "肉类料理" },
+            { name: "阿根廷烤肉", category: "肉类料理" },
+            { name: "阿根廷烤羊排", category: "肉类料理" },
+            { name: "阿根廷烤鸡翅", category: "肉类料理" },
+            { name: "阿根廷烤玉米", category: "主食" },
+            { name: "阿根廷土豆泥", category: "主食" },
+            { name: "阿根廷意面", category: "主食" },
+            { name: "阿根廷烩饭", category: "主食" },
+            { name: "阿根廷海鲜饭", category: "主食" },
+            { name: "阿根廷鱼汤", category: "汤品" },
+            { name: "阿根廷蔬菜汤", category: "汤品" },
+            { name: "阿根廷沙拉", category: "沙拉" },
+            { name: "阿根廷三明治", category: "小吃" },
+            { name: "阿根廷烤面包", category: "小吃" },
+            { name: "阿根廷巧克力", category: "甜点" },
+            { name: "阿根廷焦糖布丁", category: "甜点" },
+            { name: "阿根廷苹果派", category: "甜点" },
+            { name: "阿根廷咖啡", category: "饮品" },
+            { name: "阿根廷红酒", category: "饮品" },
+            { name: "阿根廷啤酒", category: "饮品" },
+            { name: "秘鲁烤鸡", category: "肉类料理" },
+            { name: "秘鲁烤鱼", category: "海鲜" },
+            { name: "秘鲁海鲜饭", category: "主食" },
+            { name: "秘鲁玉米粥", category: "主食" },
+            { name: "秘鲁土豆泥", category: "主食" },
+            { name: "秘鲁鸡肉汤", category: "汤品" },
+            { name: "秘鲁牛肉汤", category: "汤品" },
+            { name: "秘鲁海鲜汤", category: "汤品" },
+            { name: "秘鲁蔬菜汤", category: "汤品" },
+            { name: "秘鲁玉米饼", category: "主食" },
+            { name: "秘鲁豆泥", category: "主食" },
+            { name: "秘鲁鳄梨沙拉", category: "沙拉" },
+            { name: "秘鲁芒果沙拉", category: "沙拉" },
+            { name: "秘鲁辣椒酱", category: "调味品" },
+            { name: "秘鲁烤猪排", category: "肉类料理" },
+            { name: "秘鲁烤牛肉", category: "肉类料理" },
+            { name: "秘鲁巧克力", category: "甜点" },
+            { name: "秘鲁咖啡", category: "饮品" },
+            { name: "秘鲁啤酒", category: "饮品" },
+            { name: "秘鲁甘蔗酒", category: "饮品" },
+            { name: "哥伦比亚烤肉", category: "肉类料理" },
+            { name: "哥伦比亚咖啡", category: "饮品" },
+            { name: "哥伦比亚香蕉饭", category: "主食" },
+            { name: "智利烤肉", category: "肉类料理" },
+            { name: "智利海鲜饭", category: "主食" },
+            { name: "智利葡萄酒", category: "饮品" },
+            { name: "委内瑞拉烤肉", category: "肉类料理" },
+            { name: "委内瑞拉玉米饼", category: "主食" },
+            { name: "厄瓜多尔烤鱼", category: "海鲜" },
+            { name: "厄瓜多尔香蕉饭", category: "主食" },
+            { name: "玻利维亚炖肉", category: "肉类料理" },
+            { name: "玻利维亚玉米粥", category: "主食" },
+            { name: "巴拉圭烤肉", category: "肉类料理" },
+            { name: "乌拉圭烤肉", category: "肉类料理" },
+            { name: "乌拉圭海鲜", category: "海鲜" },
+            { name: "苏里南烤鱼", category: "海鲜" },
+            { name: "圭亚那咖喱鸡", category: "肉类料理" },
+            { name: "法属圭亚那烤鱼", category: "海鲜" },
+            { name: "阿根廷马黛茶", category: "饮品" },
+            { name: "埃及库萨", category: "主食" },
+            { name: "埃及豆泥", category: "小吃" },
+            { name: "埃及鹰嘴豆泥", category: "小吃" },
+            { name: "埃及烤肉", category: "肉类料理" },
+            { name: "埃及烤鸡", category: "肉类料理" },
+            { name: "埃及番茄黄瓜沙拉", category: "沙拉" },
+            { name: "埃及绿豆汤", category: "汤品" },
+            { name: "埃及薄荷茶", category: "饮品" },
+            { name: "埃及咖啡", category: "饮品" },
+            { name: "埃及椰枣", category: "甜点" },
+            { name: "摩洛哥塔吉锅", category: "肉类料理" },
+            { name: "摩洛哥古斯古斯", category: "主食" },
+            { name: "摩洛哥薄荷茶", category: "饮品" },
+            { name: "摩洛哥库斯库斯", category: "主食" },
+            { name: "摩洛哥烤肉", category: "肉类料理" },
+            { name: "摩洛哥炖牛肉", category: "肉类料理" },
+            { name: "摩洛哥鹰嘴豆汤", category: "汤品" },
+            { name: "摩洛哥杏仁糕", category: "甜点" },
+            { name: "摩洛哥蜂蜜蛋糕", category: "甜点" },
+            { name: "摩洛哥苹果茶", category: "饮品" },
+            { name: "南非烤肉", category: "肉类料理" },
+            { name: "南非波尔沃", category: "小吃" },
+            { name: "南非肉馅饼", category: "小吃" },
+            { name: "南非炖豆", category: "主食" },
+            { name: "南非土豆泥", category: "主食" },
+            { name: "南非玉米粥", category: "主食" },
+            { name: "南非海鲜", category: "海鲜" },
+            { name: "南非葡萄酒", category: "饮品" },
+            { name: "南非啤酒", category: "饮品" },
+            { name: "南非红茶", category: "饮品" },
+            { name: "尼日利亚炖鸡", category: "肉类料理" },
+            { name: "尼日利亚炸大蕉", category: "小吃" },
+            { name: "尼日利亚花生汤", category: "汤品" },
+            { name: "尼日利亚玉米糊", category: "主食" },
+            { name: "尼日利亚辣椒酱", category: "调味品" },
+            { name: "肯尼亚烤羊排", category: "肉类料理" },
+            { name: "肯尼亚乌加利", category: "主食" },
+            { name: "肯尼亚茶", category: "饮品" },
+            { name: "坦桑尼亚烤鱼", category: "海鲜" },
+            { name: "坦桑尼亚椰浆饭", category: "主食" },
+            { name: "埃塞俄比亚英吉拉", category: "主食" },
+            { name: "埃塞俄比亚炖牛肉", category: "肉类料理" },
+            { name: "埃塞俄比亚咖喱", category: "肉类料理" },
+            { name: "埃塞俄比亚咖啡", category: "饮品" },
+            { name: "加纳烤鸡", category: "肉类料理" },
+            { name: "加纳花生汤", category: "汤品" },
+            { name: "加纳木薯", category: "主食" },
+            { name: "加纳炸大蕉", category: "小吃" },
+            { name: "喀麦隆烤鸡", category: "肉类料理" },
+            { name: "喀麦隆花生酱", category: "调味品" },
+            { name: "塞内加尔甜饭", category: "主食" },
+            { name: "塞内加尔花生汤", category: "汤品" },
+            { name: "塞内加尔咖啡", category: "饮品" },
+            { name: "突尼斯古斯古斯", category: "主食" },
+            { name: "突尼斯塔吉锅", category: "肉类料理" },
+            { name: "突尼斯薄荷茶", category: "饮品" },
+            { name: "阿尔及利亚古斯古斯", category: "主食" },
+            { name: "阿尔及利亚塔吉锅", category: "肉类料理" },
+            { name: "阿尔及利亚库斯库斯", category: "主食" },
+            { name: "阿尔及利亚薄荷茶", category: "饮品" },
+            { name: "利比亚烤肉", category: "肉类料理" },
+            { name: "利比亚古斯古斯", category: "主食" },
+            { name: "摩洛哥杏仁糖", category: "甜点" },
+            { name: "摩洛哥蜂蜜坚果", category: "甜点" },
+            { name: "南非肉桂卷", category: "甜点" },
+            { name: "澳大利亚烤肉", category: "肉类料理" },
+            { name: "澳大利亚烤鸡", category: "肉类料理" },
+            { name: "澳大利亚牛排", category: "肉类料理" },
+            { name: "澳大利亚海鲜", category: "海鲜" },
+            { name: "澳大利亚鱼和薯条", category: "小吃" },
+            { name: "澳大利亚肉派", category: "小吃" },
+            { name: "澳大利亚蔬菜派", category: "小吃" },
+            { name: "澳大利亚薯饼", category: "小吃" },
+            { name: "澳大利亚玉米饼", category: "主食" },
+            { name: "澳大利亚沙拉", category: "沙拉" },
+            { name: "澳大利亚番茄汤", category: "汤品" },
+            { name: "澳大利亚蔬菜汤", category: "汤品" },
+            { name: "澳大利亚冰淇淋", category: "甜点" },
+            { name: "澳大利亚苹果派", category: "甜点" },
+            { name: "澳大利亚肉桂卷", category: "甜点" },
+            { name: "澳大利亚咖啡", category: "饮品" },
+            { name: "澳大利亚啤酒", category: "饮品" },
+            { name: "澳大利亚红酒", category: "饮品" },
+            { name: "澳大利亚果汁", category: "饮品" },
+            { name: "澳大利亚酸奶", category: "甜点" },
+            { name: "新西兰烤肉", category: "肉类料理" },
+            { name: "新西兰烤羊排", category: "肉类料理" },
+            { name: "新西兰海鲜", category: "海鲜" },
+            { name: "新西兰烤鱼", category: "海鲜" },
+            { name: "新西兰薯条", category: "小吃" },
+            { name: "新西兰肉派", category: "小吃" },
+            { name: "新西兰蔬菜汤", category: "汤品" },
+            { name: "新西兰苹果派", category: "甜点" },
+            { name: "新西兰冰淇淋", category: "甜点" },
+            { name: "新西兰咖啡", category: "饮品" },
+            { name: "新西兰啤酒", category: "饮品" },
+            { name: "新西兰红酒", category: "饮品" },
+            { name: "新西兰果汁", category: "饮品" },
+            { name: "新西兰酸奶", category: "甜点" },
+            { name: "新西兰香蕉面包", category: "甜点" },
+            { name: "斐济烤鱼", category: "海鲜" },
+            { name: "斐济椰浆饭", category: "主食" },
+            { name: "斐济水果沙拉", category: "沙拉" },
+            { name: "斐济椰奶甜品", category: "甜点" },
+            { name: "斐济椰子水", category: "饮品" },
+            { name: "柬埔寨乌冬面", category: "主食" },
+            { name: "老挝酸辣汤", category: "汤品" },
+            { name: "缅甸鱼汤", category: "汤品" },
+            { name: "缅甸豆腐", category: "豆制品" },
+            { name: "缅甸咖喱", category: "肉类料理" },
+            { name: "东帝汶烤鱼", category: "海鲜" },
+            { name: "东帝汶玉米粥", category: "主食" },
+            { name: "文莱咖喱鸡", category: "肉类料理" },
+            { name: "文莱烤肉", category: "肉类料理" },
+            { name: "新加坡黑胡椒螃蟹", category: "海鲜" },
+            { name: "新加坡叻沙", category: "主食" },
+            { name: "新加坡炒粿条", category: "主食" },
+            { name: "新加坡印度煎饼", category: "小吃" },
+            { name: "新加坡鸡饭粒", category: "主食" },
+            { name: "爱尔兰炖牛肉", category: "肉类料理" },
+            { name: "爱尔兰土豆泥", category: "主食" },
+            { name: "爱尔兰咖啡", category: "饮品" },
+            { name: "爱尔兰啤酒", category: "饮品" },
+            { name: "爱尔兰苏打面包", category: "主食" },
+            { name: "葡萄牙烤鸡", category: "肉类料理" },
+            { name: "葡萄牙海鲜饭", category: "主食" },
+            { name: "葡萄牙蛋挞", category: "甜点" },
+            { name: "葡萄牙红酒", category: "饮品" },
+            { name: "葡萄牙葡萄酒", category: "饮品" },
+            { name: "芬兰熏三文鱼", category: "海鲜" },
+            { name: "芬兰肉丸", category: "肉类料理" },
+            { name: "芬兰面包", category: "主食" },
+            { name: "芬兰咖啡", category: "饮品" },
+            { name: "芬兰黑麦面包", category: "主食" },
+            { name: "爱沙尼亚烤肉", category: "肉类料理" },
+            { name: "爱沙尼亚面包", category: "主食" },
+            { name: "拉脱维亚烤肉", category: "肉类料理" },
+            { name: "拉脱维亚面包", category: "主食" },
+            { name: "立陶宛土豆饼", category: "主食" },
+            { name: "立陶宛面包", category: "主食" },
+            { name: "刚果烤鸡", category: "肉类料理" },
+            { name: "刚果木薯", category: "主食" },
+            { name: "刚果花生汤", category: "汤品" },
+            { name: "马达加斯加烤鱼", category: "海鲜" },
+            { name: "马达加斯加烤肉", category: "肉类料理" },
+            { name: "马达加斯加米饭", category: "主食" },
+            { name: "马达加斯加香蕉", category: "小吃" },
+            { name: "马达加斯加咖啡", category: "饮品" },
+            { name: "津巴布韦烤肉", category: "肉类料理" },
+            { name: "津巴布韦玉米粥", category: "主食" },
+            { name: "赞比亚烤鱼", category: "海鲜" },
+            { name: "赞比亚玉米粥", category: "主食" },
+            { name: "博茨瓦纳烤肉", category: "肉类料理" },
+            { name: "纳米比亚烤肉", category: "肉类料理" },
+            { name: "莫桑比克烤鱼", category: "海鲜" },
+            { name: "莫桑比克椰浆饭", category: "主食" },
+            { name: "安哥拉炖肉", category: "肉类料理" },
+            { name: "安哥拉木薯", category: "主食" },
+            { name: "卢旺达烤鸡", category: "肉类料理" },
+            { name: "卢旺达香蕉饭", category: "主食" },
+            { name: "不丹奶酪", category: "豆制品" },
+            { name: "不丹辣椒酱", category: "调味品" },
+            { name: "马尔代夫咖喱鱼", category: "海鲜" },
+            { name: "马尔代夫椰奶汤", category: "汤品" },
+            { name: "马尔代夫椰子甜品", category: "甜点" },
+            { name: "马尔代夫椰子水", category: "饮品" },
+            { name: "文莱椰浆鸡", category: "肉类料理" },
+            { name: "东帝汶椰奶汤", category: "汤品" },
+            { name: "东帝汶烤鸡", category: "肉类料理" },
+            { name: "东帝汶香蕉", category: "小吃" },
+            { name: "老挝烤肉", category: "肉类料理" },
+            { name: "老挝椰奶汤", category: "汤品" },
+            { name: "老挝咖啡", category: "饮品" },
+            { name: "缅甸椰奶汤", category: "汤品" },
+            { name: "缅甸烤鸡", category: "肉类料理" },
+            { name: "缅甸椰奶甜品", category: "甜点" },
+            { name: "缅甸椰子水", category: "饮品" },
+            { name: "缅甸香蕉煎饼", category: "甜点" },
+            { name: "马耳他海鲜饭", category: "主食" },
+            { name: "马耳他鹰嘴豆泥", category: "小吃" },
+            { name: "马耳他咖啡", category: "饮品" },
+            { name: "塞浦路斯烤肉", category: "肉类料理" },
+            { name: "塞浦路斯鹰嘴豆泥", category: "小吃" },
+            { name: "塞浦路斯葡萄酒", category: "饮品" },
+            { name: "冰岛烤鱼", category: "海鲜" },
+            { name: "冰岛羊肉", category: "肉类料理" },
+            { name: "冰岛咖啡", category: "饮品" },
+            { name: "冰岛啤酒", category: "饮品" },
+            { name: "丹麦炸鳕鱼", category: "海鲜" },
+            { name: "丹麦三文鱼", category: "海鲜" },
+            { name: "挪威熏三文鱼", category: "海鲜" },
+            { name: "挪威烤肉", category: "肉类料理" },
+            { name: "瑞典鲱鱼", category: "海鲜" },
+            { name: "瑞典啤酒", category: "饮品" },
+            { name: "波兰香肠", category: "肉类料理" },
+            { name: "波兰啤酒", category: "饮品" },
+            { name: "捷克猪肘", category: "肉类料理" },
+            { name: "捷克啤酒", category: "饮品" },
+            { name: "匈牙利香肠", category: "肉类料理" },
+            { name: "匈牙利红酒", category: "饮品" },
+            { name: "罗马尼亚烤肉", category: "肉类料理" },
+            { name: "罗马尼亚红酒", category: "饮品" },
+            { name: "美国苹果派", category: "甜点" },
+            { name: "美国蓝莓松饼", category: "甜点" },
+            { name: "美国玉米面包", category: "主食" },
+            { name: "美国炸鸡", category: "油炸" },
+            { name: "美国烧烤肋排", category: "肉类料理" },
+            { name: "美国手撕猪肉", category: "肉类料理" },
+            { name: "美国蛤蜊浓汤", category: "汤品" },
+            { name: "美国新英格兰蛤蜊汤", category: "汤品" },
+            { name: "加拿大肉汁奶酪", category: "小吃" },
+            { name: "加拿大熏肉", category: "肉类料理" },
+            { name: "加拿大龙虾卷", category: "海鲜" },
+            { name: "加拿大枫糖培根", category: "早餐" },
+            { name: "墨西哥塔可", category: "小吃" },
+            { name: "墨西哥鳄梨酱", category: "小吃" },
+            { name: "卡塔尔烤肉", category: "肉类料理" },
+            { name: "卡塔尔咖啡", category: "饮品" },
+            { name: "卡塔尔椰枣", category: "甜点" },
+            { name: "卡塔尔鹰嘴豆泥", category: "小吃" },
+            { name: "卡塔尔古斯古斯", category: "主食" },
+            { name: "巴林烤肉", category: "肉类料理" },
+            { name: "巴林咖啡", category: "饮品" },
+            { name: "巴林椰枣", category: "甜点" },
+            { name: "阿曼烤肉", category: "肉类料理" },
+            { name: "阿曼咖啡", category: "饮品" },
+            { name: "也门咖啡", category: "饮品" },
+            { name: "也门烤肉", category: "肉类料理" },
+            { name: "也门鹰嘴豆泥", category: "小吃" },
+            { name: "也门古斯古斯", category: "主食" },
+            { name: "也门椰枣", category: "甜点" },
+            { name: "南非果仁蜜饼", category: "甜点" },
+            { name: "南非蜂蜜蛋糕", category: "甜点" },
+            { name: "摩洛哥果仁蜜饼", category: "甜点" },
+            { name: "意大利海鲜饭", category: "主食" },
+            { name: "意大利奶油蘑菇汤", category: "汤品" },
+            { name: "意大利番茄汤", category: "汤品" },
+            { name: "法国鹅肝", category: "肉类料理" },
+            { name: "法国蜗牛", category: "小吃" },
+            { name: "法国洋葱汤", category: "汤品" },
+            { name: "英国炸鱼薯条", category: "小吃" },
+            { name: "英国司康饼", category: "点心" },
+            { name: "英国布丁", category: "甜点" },
+            { name: "哈萨克斯坦烤肉串", category: "肉类料理" },
+            { name: "哈萨克斯坦抓饭", category: "主食" },
+            { name: "哈萨克斯坦奶茶", category: "饮品" },
+            { name: "哈萨克斯坦面包", category: "主食" },
+            { name: "哈萨克斯坦酸奶", category: "饮品" },
+            { name: "乌兹别克烤肉", category: "肉类料理" },
+            { name: "乌兹别克面条", category: "主食" },
+            { name: "乌兹别克奶茶", category: "饮品" },
+            { name: "乌兹别克馕", category: "主食" },
+            { name: "塔吉克斯坦抓饭", category: "主食" },
+            { name: "塔吉克斯坦烤肉", category: "肉类料理" },
+            { name: "塔吉克斯坦奶茶", category: "饮品" },
+            { name: "吉尔吉斯斯坦烤肉", category: "肉类料理" },
+            { name: "吉尔吉斯斯坦奶茶", category: "饮品" },
+            { name: "亚美尼亚馕", category: "主食" },
+            { name: "亚美尼亚烤肉串", category: "肉类料理" },
+            { name: "亚美尼亚果仁蜜饼", category: "甜点" },
+            { name: "格鲁吉亚面包", category: "主食" },
+            { name: "格鲁吉亚奶酪面包", category: "主食" },
+            { name: "格鲁吉亚葡萄酒", category: "饮品" },
+            { name: "格鲁吉亚果仁蜜饼", category: "甜点" },
+            { name: "柬埔寨鱼汤", category: "汤品" },
+            { name: "柬埔寨咖喱", category: "肉类料理" },
+            { name: "柬埔寨椰浆饭", category: "主食" },
+            { name: "柬埔寨水果沙拉", category: "沙拉" },
+            { name: "沙特烤肉", category: "肉类料理" },
+            { name: "沙特咖啡", category: "饮品" },
+            { name: "沙特鹰嘴豆泥", category: "小吃" },
+            { name: "沙特古斯古斯", category: "主食" },
+            { name: "沙特蜂蜜坚果", category: "甜点" },
+            { name: "阿联酋烤肉", category: "肉类料理" },
+            { name: "阿联酋咖啡", category: "饮品" },
+            { name: "阿联酋椰枣", category: "甜点" },
+            { name: "阿联酋鹰嘴豆泥", category: "小吃" },
+            { name: "阿联酋古斯古斯", category: "主食" },
+            { name: "澳大利亚龙虾", category: "海鲜" },
+            { name: "澳大利亚生蚝", category: "海鲜" },
+            { name: "澳大利亚牛肉", category: "肉类料理" },
+            { name: "澳大利亚羊肉", category: "肉类料理" },
+            { name: "新西兰羊肉", category: "肉类料理" },
+            { name: "新西兰牛肉", category: "肉类料理" },
+            { name: "新西兰葡萄酒", category: "饮品" },
+            { name: "牙买加烤鸡", category: "肉类料理" },
+            { name: "牙买加 jerk chicken", category: "肉类料理" },
+            { name: "牙买加朗姆酒", category: "饮品" },
+            { name: "牙买加咖啡", category: "饮品" },
+            { name: "牙买加香蕉粥", category: "主食" },
+            { name: "古巴烤肉", category: "肉类料理" },
+            { name: "古巴咖啡", category: "饮品" },
+            { name: "古巴三明治", category: "小吃" },
+            { name: "古巴米饭豆", category: "主食" },
+            { name: "古巴炸香蕉", category: "甜点" },
+            { name: "多米尼加烤肉", category: "肉类料理" },
+            { name: "多米尼加米饭豆", category: "主食" },
+            { name: "波多黎各烤肉", category: "肉类料理" },
+            { name: "波多黎各玉米饼", category: "主食" },
+            { name: "海地炖鸡", category: "肉类料理" },
+            { name: "土库曼斯坦抓饭", category: "主食" },
+            { name: "土库曼斯坦烤肉", category: "肉类料理" },
+            { name: "土库曼斯坦奶茶", category: "饮品" },
+            { name: "哈萨克斯坦奶疙瘩", category: "小吃" },
+            { name: "哈萨克斯坦马奶酒", category: "饮品" },
+            { name: "乌兹别克馄饨", category: "点心" },
+            { name: "巴布亚新几内亚烤鱼", category: "海鲜" },
+            { name: "巴布亚新几内亚烤鸡", category: "肉类料理" },
+            { name: "巴布亚新几内亚玉米粥", category: "主食" },
+            { name: "所罗门群岛烤鱼", category: "海鲜" },
+            { name: "所罗门群岛烤鸡", category: "肉类料理" },
+            { name: "所罗门群岛椰浆饭", category: "主食" },
+            { name: "瓦努阿图烤鱼", category: "海鲜" },
+            { name: "瓦努阿图烤鸡", category: "肉类料理" },
+            { name: "卢森堡烤肉", category: "肉类料理" },
+            { name: "卢森堡啤酒", category: "饮品" },
+            { name: "斯洛伐克烤肉", category: "肉类料理" },
+            { name: "智利红酒", category: "饮品" },
+            { name: "智利海鲜", category: "海鲜" },
+            { name: "厄瓜多尔玉米粥", category: "主食" },
+            { name: "台湾牛肉面", category: "主食" },
+            { name: "台湾珍珠奶茶", category: "饮品" },
+            { name: "台湾卤肉饭", category: "主食" },
+            { name: "台湾蚵仔煎", category: "小吃" },
+            { name: "台湾凤梨酥", category: "甜点" },
+            { name: "香港叉烧", category: "肉类料理" },
+            { name: "香港丝袜奶茶", category: "饮品" },
+            { name: "香港菠萝油", category: "点心" },
+            { name: "香港蛋挞", category: "甜点" },
+            { name: "香港虾饺", category: "点心" },
+            { name: "澳门葡挞", category: "甜点" },
+            { name: "澳门猪扒包", category: "小吃" },
+            { name: "澳门葡国鸡", category: "肉类料理" },
+            { name: "澳门海鲜粥", category: "粥品" },
+            { name: "澳门杏仁饼", category: "甜点" },
+            { name: "乌拉圭红酒", category: "饮品" },
+            { name: "特立尼达烤肉", category: "肉类料理" },
+            { name: "特立尼达咖喱角", category: "小吃" },
+            { name: "巴巴多斯烤鱼", category: "海鲜" },
+            { name: "安提瓜烤肉", category: "肉类料理" },
+            { name: "圣基茨烤肉", category: "肉类料理" },
+            { name: "多米尼克烤鸡", category: "肉类料理" },
+            { name: "格林纳达烤鸡", category: "肉类料理" },
+            { name: "圣卢西亚烤鸡", category: "肉类料理" },
+            { name: "圣文森特烤鸡", category: "肉类料理" },
+            { name: "伯利兹烤肉", category: "肉类料理" },
+            { name: "洪都拉斯烤肉", category: "肉类料理" },
+            { name: "萨尔瓦多玉米饼", category: "主食" },
+            { name: "危地马拉烤肉", category: "肉类料理" },
+            { name: "尼加拉瓜烤肉", category: "肉类料理" },
+            { name: "哥斯达黎加烤肉", category: "肉类料理" },
+            { name: "巴拿马烤肉", category: "肉类料理" },
+            { name: "库拉索烤肉", category: "肉类料理" },
+            { name: "阿鲁巴烤肉", category: "肉类料理" },
+            { name: "开曼群岛烤鱼", category: "海鲜" },
+            { name: "百慕大炸鱼", category: "海鲜" },
+            { name: "波多黎各米饭豆", category: "主食" },
+            { name: "美属维尔京群岛烤鱼", category: "海鲜" },
+            { name: "英属维尔京群岛烤鱼", category: "海鲜" },
+            { name: "荷属圣马丁烤鱼", category: "海鲜" },
+            { name: "法属圣马丁烤鸡", category: "肉类料理" },
+            { name: "圣巴泰勒米烤鱼", category: "海鲜" },
+            { name: "圣皮埃尔密克隆烤鱼", category: "海鲜" },
+            { name: "百慕大三明治", category: "小吃" },
+            { name: "开曼群岛黑胡椒蟹", category: "海鲜" },
+            { name: "百慕大薯饼", category: "小吃" },
+            { name: "特立尼达烤鸡", category: "肉类料理" },
+            { name: "巴巴多斯烤鸡", category: "肉类料理" },
+            { name: "安提瓜烤鸡", category: "肉类料理" },
+            { name: "格陵兰烤海豹", category: "肉类料理" },
+            { name: "法罗群岛烤肉", category: "肉类料理" },
+            { name: "直布罗陀海鲜饭", category: "主食" },
+            { name: "圣马力诺披萨", category: "主食" }
+        ];
+
+        // 过滤：只保留名称中包含中文字符的项（移除纯英文）
+        const ORIGINAL_FOODS = ORIGINAL_FOODS_RAW.filter(item => /[\u4e00-\u9fff]/.test(item.name));
+
+        // ============================================================
+        // 构建最终数据：中国美食（前200） + 过滤后的原始数据 + 隐藏的“我都不爱吃”
+        // ============================================================
+        const FOOD_DATA = [];
+
+        // 1. 添加中国美食
+        CN_FOODS.forEach(name => {
+            FOOD_DATA.push({ name: name, category: "中国美食" });
+        });
+
+        // 2. 添加过滤后的原始数据
+        ORIGINAL_FOODS.forEach(item => {
+            FOOD_DATA.push({ name: item.name, category: item.category });
+        });
+
+        // 3. 在末尾添加隐藏的“我都不爱吃”
+        const NONE_INDEX = FOOD_DATA.length;
+        FOOD_DATA.push({ name: "我都不爱吃", category: "特殊" });
+
+        // ============================================================
+        // 状态管理
+        // ============================================================
+        const state = {
+            selected: new Set(),
+            noneSelected: false,
+        };
+
+        // ============================================================
+        // DOM 引用
+        // ============================================================
+        const home = document.getElementById('home');
+        const selectPage = document.getElementById('select-page');
+        const resultPage = document.getElementById('result-page');
+        const foodGrid = document.getElementById('foodGrid');
+        const selectedCount = document.getElementById('selectedCount');
+        const footerCount = document.getElementById('footerCount');
+        const btnStart = document.getElementById('btnStart');
+        const btnClearAll = document.getElementById('btnClearAll');
+        const btnShowResult = document.getElementById('btnShowResult');
+        const btnRestart = document.getElementById('btnRestart');
+
+        const resultEmoji = document.getElementById('resultEmoji');
+        const resultLevel = document.getElementById('resultLevel');
+        const resultSub = document.getElementById('resultSub');
+        const resultEmojiRow = document.getElementById('resultEmojiRow');
+        const resultDesc = document.getElementById('resultDesc');
+        const resultTags = document.getElementById('resultTags');
+
+        // ============================================================
+        // 渲染
+        // ============================================================
+        function renderFoods() {
+            foodGrid.innerHTML = '';
+            const fragment = document.createDocumentFragment();
+            FOOD_DATA.forEach((food, index) => {
+                const tag = document.createElement('span');
+                tag.className = 'food-tag';
+                if (index === NONE_INDEX) {
+                    tag.classList.add('food-tag-none');
+                }
+                tag.textContent = food.name;
+                tag.dataset.index = index;
+                if (state.selected.has(index)) {
+                    tag.classList.add('selected');
+                }
+                tag.addEventListener('click', () => toggleFood(index));
+                fragment.appendChild(tag);
+            });
+            foodGrid.appendChild(fragment);
+            updateCounts();
+        }
+
+        // ============================================================
+        // 交互逻辑
+        // ============================================================
+        function toggleFood(index) {
+            const isNone = (index === NONE_INDEX);
+
+            if (isNone) {
+                if (state.noneSelected) {
+                    state.noneSelected = false;
+                    state.selected.delete(NONE_INDEX);
+                } else {
+                    state.selected.clear();
+                    state.selected.add(NONE_INDEX);
+                    state.noneSelected = true;
+                }
+                updateUI();
+                return;
+            }
+
+            if (state.noneSelected) {
+                state.noneSelected = false;
+                state.selected.delete(NONE_INDEX);
+            }
+
+            if (state.selected.has(index)) {
+                state.selected.delete(index);
+            } else {
+                state.selected.add(index);
+            }
+            updateUI();
+        }
+
+        function updateUI() {
+            const tags = foodGrid.querySelectorAll('.food-tag');
+            tags.forEach((tag, idx) => {
+                if (state.selected.has(idx)) {
+                    tag.classList.add('selected');
+                } else {
+                    tag.classList.remove('selected');
+                }
+            });
+            updateCounts();
+        }
+
+        function getRealCount() {
+            if (state.noneSelected) return 0;
+            let count = 0;
+            for (const idx of state.selected) {
+                if (idx !== NONE_INDEX) count++;
+            }
+            return count;
+        }
+
+        function updateCounts() {
+            const count = getRealCount();
+            selectedCount.textContent = count;
+            footerCount.textContent = count;
+        }
+
+        function clearAll() {
+            state.selected.clear();
+            state.noneSelected = false;
+            updateUI();
+        }
+
+        // ============================================================
+        // 结果逻辑
+        // ============================================================
+        function getResult() {
+            const count = getRealCount();
+
+            if (state.noneSelected) {
+                return {
+                    level: '你不是大馋猪？',
+                    emoji: '🤔',
+                    sub: '请如实回答！',
+                    emojiRow: '🧐❓🤨',
+                    desc: '你确定你真的不爱吃吗？还是你在假装？诚实面对你的胃吧！',
+                    tags: ['😅 隐藏款', '🤫 请如实回答', '🧐 我不信']
+                };
+            }
+
+            let levelIndex = 0;
+            if (count >= 1 && count <= 10) levelIndex = 1;
+            else if (count >= 11 && count <= 30) levelIndex = 2;
+            else if (count >= 31 && count <= 60) levelIndex = 3;
+            else if (count >= 61 && count <= 100) levelIndex = 4;
+            else if (count >= 101 && count <= 150) levelIndex = 5;
+            else if (count >= 151 && count <= 200) levelIndex = 6;
+            else if (count >= 201 && count <= 300) levelIndex = 7;
+            else if (count >= 301 && count <= 400) levelIndex = 8;
+            else if (count >= 401 && count <= 500) levelIndex = 9;
+            else if (count >= 501) levelIndex = 10;
+
+            const levels = [{
+                name: '微馋小馋猪',
+                emoji: '🐷',
+                sub: '你对美食有点兴趣，但还不够狂热！',
+                emojiRow: '🍚🥢',
+                desc: '你刚刚踏上美食的征途，世界很大，继续探索吧！',
+                tags: ['🌱 初级吃货', '🤏 有点嘴馋']
+            }, {
+                name: '小馋猪',
+                emoji: '🐽',
+                sub: '你开始展现吃货的潜质了！',
+                emojiRow: '🍜🥟',
+                desc: '你已经有了自己的美食偏好，继续挖掘更多美味吧！',
+                tags: ['🌟 潜力股', '😋 有点贪嘴']
+            }, {
+                name: '中馋猪',
+                emoji: '🐖',
+                sub: '你是一个合格的吃货，继续加油！',
+                emojiRow: '🍗🍖🍛',
+                desc: '你对美食有一定追求，已经能在美食世界里游刃有余了！',
+                tags: ['👍 合格吃货', '🔥 有追求']
+            }, {
+                name: '大馋猪',
+                emoji: '🐗',
+                sub: '你已经是美食界的中坚力量！',
+                emojiRow: '🥩🍣🍤',
+                desc: '你的味蕾已经阅尽千帆，是时候挑战更高级的美味了！',
+                tags: ['💪 中坚力量', '👅 资深吃货']
+            }, {
+                name: '超级大馋猪',
+                emoji: '🐻‍❄️',
+                sub: '你的胃口让人佩服！',
+                emojiRow: '🍔🌮🍕',
+                desc: '你已经超越了普通吃货的境界，你的胃是一个无底洞！',
+                tags: ['🚀 超级吃货', '🌊 胃口如海']
+            }, {
+                name: '巨馋猪',
+                emoji: '🐲',
+                sub: '你简直是美食的无底洞！',
+                emojiRow: '🍱🍣🍰',
+                desc: '你的美食清单比你的购物清单还长，你的胃是宇宙级的！',
+                tags: ['🐉 巨胃', '🌀 无底洞']
+            }, {
+                name: '绝世大馋猪',
+                emoji: '🐉',
+                sub: '你已经站在了吃货的巅峰！',
+                emojiRow: '🌟🍖🍣',
+                desc: '你的美食版图覆盖全球，你的味蕾已经登峰造极！',
+                tags: ['🏆 巅峰吃货', '👑 美食王者']
+            }, {
+                name: '馋猪之王',
+                emoji: '👑',
+                sub: '你是所有吃货仰望的存在！',
+                emojiRow: '👑🍗🍜',
+                desc: '你的美食知识渊博如海，你的胃口宽广如天，你就是吃货的王！',
+                tags: ['👑 王者', '📚 美食百科']
+            }, {
+                name: '馋神',
+                emoji: '✨',
+                sub: '你超越了凡人，成为了美食之神！',
+                emojiRow: '✨🍣🍰',
+                desc: '你的每一口都在品味人生，你的每一餐都是艺术，你已经封神！',
+                tags: ['🌟 封神', '🎨 美食艺术家']
+            }, {
+                name: '无敌馋神',
+                emoji: '🌟',
+                sub: '你是宇宙级的美食吞噬者！',
+                emojiRow: '🌌🍖🍜',
+                desc: '你的胃连接着异次元，你的味蕾能感知星辰大海，宇宙美食尽在你的口中！',
+                tags: ['🌌 宇宙级', '🔥 无敌吃货']
+            }];
+
+            const result = levels[levelIndex - 1];
+
+            const categoryCount = {};
+            for (const idx of state.selected) {
+                if (idx === NONE_INDEX) continue;
+                const cat = FOOD_DATA[idx].category;
+                categoryCount[cat] = (categoryCount[cat] || 0) + 1;
+            }
+
+            const sorted = Object.entries(categoryCount).sort((a, b) => b[1] - a[1]);
+            const topCategories = sorted.slice(0, 3).map(item => item[0]);
+
+            const tagMap = {
+                '肉类料理': '🥩 无肉不欢',
+                '海鲜': '🦐 海鲜达人',
+                '甜点': '🍰 甜点杀手',
+                '主食': '🍚 主食控',
+                '小吃': '🍢 小吃货',
+                '汤品': '🥣 汤品鉴赏家',
+                '油炸': '🍗 油炸狂热者',
+                '火锅': '🍲 火锅侠',
+                '沙拉': '🥗 轻食主义者',
+                '饮品': '🧋 饮品大师',
+                '蛋类': '🥚 蛋类专家',
+                '豆制品': '🌱 豆制品爱好者',
+                '蔬菜料理': '🥬 蔬菜达人',
+                '点心': '🥧 点心收割机',
+                '料理': '🍳 料理品鉴师',
+                '早餐': '🌅 早餐之王',
+                '腌菜': '🥒 腌菜爱好者',
+                '凉菜': '🥗 凉菜专家',
+                '粥品': '🥣 粥品大师',
+                '零食': '🍿 零食狂魔',
+                '调味品': '🧂 调味品鉴赏家',
+                '中国美食': '🇨🇳 中华美食家'
+            };
+
+            const finalTags = [];
+            for (const cat of topCategories) {
+                if (tagMap[cat]) {
+                    finalTags.push(tagMap[cat]);
+                } else {
+                    finalTags.push(`🍽️ ${cat}爱好者`);
+                }
+            }
+            while (finalTags.length < 3) {
+                const extras = ['🌏 环球美食家', '🔥 吃货本货', '😋 嘴馋星人'];
+                finalTags.push(extras[finalTags.length % extras.length]);
+            }
+
+            const levelTags = result.tags || [];
+            const allTags = [...finalTags, ...levelTags.slice(0, 2)];
+
+            return {
+                level: result.name,
+                emoji: result.emoji,
+                sub: result.sub,
+                emojiRow: result.emojiRow,
+                desc: result.desc,
+                tags: allTags.slice(0, 5),
+                count: count
+            };
+        }
+
+        function showResult() {
+            const result = getResult();
+            resultEmoji.textContent = result.emoji;
+            resultLevel.textContent = result.level;
+            resultSub.textContent = result.sub;
+            resultEmojiRow.textContent = result.emojiRow;
+            resultDesc.textContent = result.desc;
+
+            resultTags.innerHTML = '';
+            result.tags.forEach(tag => {
+                const span = document.createElement('span');
+                span.textContent = tag;
+                resultTags.appendChild(span);
+            });
+
+            if (result.level === '你不是大馋猪？') {
+                resultPage.classList.add('result-hidden');
+            } else {
+                resultPage.classList.remove('result-hidden');
+            }
+
+            selectPage.style.display = 'none';
+            resultPage.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 页面切换
+        // ============================================================
+        function goHome() {
+            home.style.display = 'flex';
+            selectPage.style.display = 'none';
+            resultPage.style.display = 'none';
+            state.selected.clear();
+            state.noneSelected = false;
+            updateUI();
+        }
+
+        function goSelect() {
+            home.style.display = 'none';
+            selectPage.style.display = 'flex';
+            resultPage.style.display = 'none';
+            renderFoods();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // ============================================================
+        // 事件绑定
+        // ============================================================
+        btnStart.addEventListener('click', goSelect);
+        btnClearAll.addEventListener('click', clearAll);
+        btnShowResult.addEventListener('click', () => {
+            const count = getRealCount();
+            if (count === 0 && !state.noneSelected) {
+                alert('🐷 大馋猪，请至少选一些食物吧！或者试试藏在末尾的“我都不爱吃”～');
+                return;
+            }
+            showResult();
+        });
+        btnRestart.addEventListener('click', goHome);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (resultPage.style.display === 'flex') {
+                    goHome();
+                } else if (selectPage.style.display === 'flex') {
+                    goHome();
+                }
+            }
+        });
+
+        // ============================================================
+        // 初始化
+        // ============================================================
+        home.style.display = 'flex';
+        selectPage.style.display = 'none';
+        resultPage.style.display = 'none';
+
+        setTimeout(() => {
+            renderFoods();
+        }, 100);
+
+        console.log('🐷 大馋猪测试已加载！');
+        console.log(`🍽️ 共 ${FOOD_DATA.length} 种食物（含200种中国美食 + 隐藏选项，已移除英文名称）`);
+    </script>
+</body>
+</html>
